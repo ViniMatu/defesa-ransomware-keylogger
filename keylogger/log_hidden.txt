@@ -1,0 +1,5 @@
+ estp ou testando o escondido agora[Key.ctrl_l][Key.ctrl_l]aaa
+testando 
+escondido
+
+" [Key.ctrl_l]

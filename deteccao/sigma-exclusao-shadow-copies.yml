@@ -1,0 +1,33 @@
+title: Exclusão de Shadow Copies (possível ransomware)
+id: 7f3c2a10-5b8e-4d2a-9c61-2e4f8a1d0b77
+status: experimental
+description: |
+  Detecta comandos usados para apagar as Volume Shadow Copies do Windows,
+  comportamento comum de ransomware antes da criptografia, para impedir a
+  recuperação dos arquivos.
+references:
+  - https://attack.mitre.org/techniques/T1490/
+author: Vinicius Matumoto Diogo
+date: 2026-12-20
+tags:
+  - attack.impact
+  - attack.t1490
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_vssadmin:
+    Image|endswith: '\vssadmin.exe'
+    CommandLine|contains|all:
+      - 'delete'
+      - 'shadows'
+  selection_wmic:
+    Image|endswith: '\wmic.exe'
+    CommandLine|contains|all:
+      - 'shadowcopy'
+      - 'delete'
+  condition: 1 of selection_*
+falsepositives:
+  - Manutenção legítima feita por administradores
+  - Softwares de backup
+level: high

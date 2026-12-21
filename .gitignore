@@ -221,3 +221,31 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Sistema operacional
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Ambiente Python (ex.: sigma-cli)
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Saídas geradas ao converter regras Sigma
+*.spl
+*.kql
+saida/
+
+# Arquivos temporários e logs
+*.tmp
+*.log
+*.bak
